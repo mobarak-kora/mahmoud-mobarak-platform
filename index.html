@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
+  <title>منصة الأستاذ محمود مبارك | اللغة العربية</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">م</span><span>منصة الأستاذ محمود مبارك<small>للغة العربية</small></span></a>
+    <nav><a href="#courses">الصفوف الدراسية</a><a href="#how">طريقة الاشتراك</a></nav>
+    <button id="accountBtn" class="btn btn-light">تسجيل الدخول</button>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy"><span class="eyebrow">رحلتك نحو التفوق في اللغة العربية</span><h1>افهم اللغة العربية<br><em>وأتقنها بثقة</em></h1><p>دروس منظمة للمرحلتين الإعدادية والثانوية، مع متابعة تعلمك من مكان واحد.</p><div class="hero-actions"><a class="btn btn-gold" href="#courses">استعرض الصفوف</a><button class="btn btn-outline" id="heroLogin">دخول الطلاب</button></div></div>
+      <div class="hero-card"><div class="book-icon">عربي</div><h3>تعلم خطوة بخطوة</h3><p>شرح الدروس • تدريبات • متابعة</p><div class="hero-line"></div><strong>منصة الأستاذ محمود مبارك</strong></div>
+    </section>
+    <section id="courses" class="section"><div class="section-head"><div><span class="eyebrow">اختر مرحلتك</span><h2>الصفوف والاشتراكات</h2></div><p>تظهر الدروس بعد تفعيل الاشتراك بكود الأمان.</p></div><div class="course-grid" id="courseGrid"></div></section>
+    <section id="how" class="how section"><span class="eyebrow">خطوات بسيطة</span><h2>كيف تشترك في المنصة؟</h2><div class="steps"><article><b>01</b><h3>اختر صفك</h3><p>حدد المرحلة والصف الدراسي المناسب.</p></article><article><b>02</b><h3>أرسل إثبات التحويل</h3><p>حوّل قيمة الاشتراك وأرسل صورة الإيصال إلى واتساب الإدارة.</p></article><article><b>03</b><h3>أدخل كود الأمان</h3><p>بعد مراجعة التحويل، يصلك كود خاص لتفعيل اشتراكك.</p></article><article><b>04</b><h3>ابدأ التعلم</h3><p>شاهد دروس صفك وتابع تقدمك.</p></article></div></section>
+    <section id="studentArea" class="section hidden"><div class="section-head"><div><span class="eyebrow">مساحتك التعليمية</span><h2>دروسي</h2></div><button class="btn btn-light" id="logoutBtn">تسجيل الخروج</button></div><div class="redeem panel"><div><h3>تفعيل الاشتراك</h3><p>أدخل كود الأمان الذي استلمته من الإدارة.</p></div><div class="redeem-row"><input id="redeemCode" placeholder="اكتب كود الأمان" autocomplete="off"/><button id="redeemBtn" class="btn btn-primary">تفعيل الكود</button></div></div><div id="studentLessons" class="lesson-grid"></div></section>
+    <section id="adminArea" class="section hidden"><div class="section-head"><div><span class="eyebrow">إدارة المنصة</span><h2>لوحة تحكم الأستاذ</h2></div><span class="admin-badge">مدير المنصة</span></div><div class="admin-grid"><form id="lessonForm" class="panel"><h3>إضافة درس جديد</h3><label>عنوان الدرس<input id="lessonTitle" required maxlength="120"/></label><label>الصف الدراسي<select id="lessonGrade" required></select></label><label>وصف الدرس<textarea id="lessonDescription" rows="3"></textarea></label><label>ملف الفيديو<input id="lessonVideo" type="file" accept="video/*" required/></label><button class="btn btn-primary" type="submit">رفع الدرس</button><p class="hint">ارفع فيديوهاتك من هنا. لا تضع مفاتيح الإدارة السرية داخل الموقع.</p></form><div class="panel"><h3>إصدار كود أمان</h3><label>الصف المرتبط بالكود<select id="codeGrade"></select></label><label>مدة الصلاحية بالأيام<input id="codeDays" type="number" min="1" max="365" value="30"/></label><button id="makeCodeBtn" class="btn btn-gold">إنشاء كود</button><div id="newCode" class="new-code hidden"></div><p class="hint">الكود يُعرض مرة واحدة عند إنشائه؛ أرسله للطالب بعد التأكد من التحويل.</p></div></div><div class="panel admin-notice"><h3>طلبات الاشتراك</h3><p>النسخة الأولية لا تستقبل صور التحويل داخل المنصة؛ الطالب يرسلها إلى واتساب الإدارة، ثم تصدر له كودًا بعد المراجعة.</p></div></section>
+  </main>
+  <footer><strong>منصة الأستاذ محمود مبارك</strong><span>تعليم اللغة العربية • جميع الحقوق محفوظة</span></footer>
+  <dialog id="authDialog"><form method="dialog" class="dialog-close"><button aria-label="إغلاق">×</button></form><div class="auth-tabs"><button class="active" data-tab="login">تسجيل الدخول</button><button data-tab="signup">إنشاء حساب</button></div><form id="authForm"><h2 id="authTitle">مرحبًا بعودتك</h2><label id="nameWrap" class="hidden">اسم الطالب<input id="fullName" autocomplete="name"/></label><label>البريد الإلكتروني<input id="email" type="email" required autocomplete="email"/></label><label>كلمة المرور<input id="password" type="password" required minlength="8" autocomplete="current-password"/></label><label id="gradeWrap" class="hidden">الصف الدراسي<select id="signupGrade"></select></label><button class="btn btn-primary full" id="authSubmit">دخول</button><p id="authMessage" class="message" role="status"></p></form></dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
